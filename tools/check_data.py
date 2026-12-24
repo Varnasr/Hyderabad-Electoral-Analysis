@@ -247,6 +247,29 @@ def _share_card():
     return f"{len(pages)} pages point at {path.name}, {len(data)} bytes, {size[0]}x{size[1]}"
 check("every page previews with a JPEG or PNG card that exists, within 250 KB", _share_card)
 
+
+def _counts_in_prose():
+    # The page and the notes said 27 rows for four months after the 28th was added.
+    import re
+    import statistics
+    rows = list(csv.DictReader(open(D / "HYD-DIST-RESULTS.csv", encoding="utf-8")))
+    n = len(rows)
+    for f, phrase in [("README.md", f"{n} constituency-year rows"),
+                      ("METHODOLOGY.md", f"{n} rows in total"),
+                      ("Data/README.md", f"**Rows:** {n}."),
+                      ("index.html", f"<b>{n}</b> constituency&ndash;year rows")]:
+        assert phrase in (ROOT / f).read_text(encoding="utf-8"), f"{f} does not say '{phrase}'"
+    gap = [100 - sum(float(v) for k, v in r.items() if k.endswith("_VoteShare") and v) for r in rows]
+    under = sum(g < 6 for g in gap)
+    for f in ("README.md", "Data/README.md"):
+        s = (ROOT / f).read_text(encoding="utf-8")
+        m = re.search(r"residual runs from 0 to ([\d.]+) points with a median of ([\d.]+)\D+(\d+) of the (\d+) rows", s)
+        assert m, f"{f}: the sentence on the residual was not found"
+        want = (f"{max(gap):.1f}", f"{statistics.median(gap):.1f}", str(under), str(n))
+        assert m.groups() == want, f"{f}: says {m.groups()}, the data gives {want}"
+    return f"{n} rows, residual up to {max(gap):.1f}"
+check("row counts and the residual in the prose match the data", _counts_in_prose)
+
 print()
 if failures:
     print(f"FAIL - {len(failures)} check(s) failed: {', '.join(failures)}")

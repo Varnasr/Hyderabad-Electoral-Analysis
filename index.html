@@ -576,7 +576,7 @@ td.lead { font-weight: 600; color: var(--ink); }
     </figure>
 
     <div class="statline">
-      <span><b>27</b> constituency&ndash;year rows</span>
+      <span><b>28</b> constituency&ndash;year rows</span>
       <span><b>6</b> election cycles</span>
       <span><b>108</b> wards</span>
       <span><a href="Data/HYD-DIST-RESULTS.csv">Electoral data</a></span>
@@ -976,8 +976,8 @@ td.lead { font-weight: 600; color: var(--ink); }
           </thead>
           <tbody>
             <tr><td>Election results, five seats</td><td>1999&ndash;2023</td><td>No &mdash; 2023 was the most recent assembly election. Electorate and valid-vote counts run to 2018, the latest in the TCPD file; 2023 turnout is from ECI figures as press-reported.</td></tr>
-            <tr><td>Ward census: amenities, literacy, work</td><td>2011</td><td>No &mdash; the 2021 census was never conducted; the next is expected around 2027. This is the latest ward-level data in existence.</td></tr>
-            <tr><td>NFHS-5 district health survey</td><td>2019&ndash;21</td><td>No &mdash; the latest published district factsheets. Used here to check which 2011 gaps have since closed.</td></tr>
+            <tr><td>Ward census: amenities, literacy, work</td><td>2011</td><td>No. The 2021 census was never conducted. The count of people in the next one is due in <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255461&amp;reg=48&amp;lang=2">February 2027</a>, and no ward table from it has been published.</td></tr>
+            <tr><td>NFHS-5 district health survey</td><td>2019&ndash;21</td><td>Yes. NFHS-6 (2023&ndash;24) district fact sheets are published. For Hyderabad they give improved drinking water at 100.0% and households with a bank or post office account at 92.5%, and do not report cooking fuel. The estimates here still use NFHS-5.</td></tr>
             <tr><td>GHMC slum survey</td><td>early 2010s</td><td>No public update; the survey year is not stated in the file.</td></tr>
             <tr><td>MP and MLA fund figures</td><td>to Aug 2026 / 2017&ndash;18</td><td>The MPLADS portal revises as bills post, and publishes MP-wise detail only from 2023&ndash;24 onwards.</td></tr>
             <tr><td>Causal test: national elections and night lights</td><td>to 2022 / 2021</td><td>Partly &mdash; the 2023 Telangana and 2024 Maharashtra elections are not yet in the research file used and could add close contests.</td></tr>
@@ -994,6 +994,7 @@ td.lead { font-weight: 600; color: var(--ink); }
         <li><strong>Rows do not sum to 100%.</strong> No column for independents or NOTA; the residual has a median of 3.6 points, and reaches 15.9 in 2009 Bahadurpura, where the runner-up was CPI. A blank is &ldquo;did not contest&rdquo;, not zero. Figures are good to about &plusmn;1 point.</li>
         <li><strong>Mandals are not constituencies</strong>, and the 2008 delimitation redrew boundaries, so pre- and post-2009 rows are not the same geographies.</li>
         <li><strong>Census 2011 is one time point.</strong> Levels, not change; no controls for density, housing age or land title. Female work participation reflects norms as well as opportunity, and one result runs against a uniform-deprivation reading: the male&ndash;female literacy gap is <em>smaller</em> in the old city.</li>
+        <li><strong>The wards and the roll have changed since.</strong> Greater Hyderabad was divided into 300 new wards in December 2025 and split into <a href="https://www.ghmc.gov.in/CorporationHistory.aspx">three corporations</a> in February 2026, so the ward numbers here do not match current ones. The electoral roll of Hyderabad district fell from 47,36,669 to <a href="https://www.siasat.com/sir-final-list-hyderabad-voters-down-17-39-lakh-jubilee-hills-worst-hit-3606253">29,97,361</a> in the revision that ended on 22 December 2026, so turnout on the new roll cannot be set beside the rates in this table.</li>
         <li><strong>The slum figures are administrative</strong> (GHMC-listed, vintage unstated) and the NFHS-5 figures are confirmed against the official IIPS district factsheet, a copy of which is in <a href="Docs/NFHS-5-Hyderabad-District-Factsheet.pdf">Docs/</a>.</li>
       </ul>
     </div>
@@ -1228,11 +1229,12 @@ const W_GROUPS = [
         return WARDS.reduce(function (t, r) { return t + r[key] * r.pop; }, 0) / totPop;
     };
     /* Anchors. LPG: NFHS-5 measured the district at 99.5% clean fuel in
-       2019-21. Banking: no district household figure exists after 2011, so
-       the update is a stated assumption - 95% household coverage after Jan
+       2019-21. Banking: the NFHS-5 fact sheet gives no
+       district household figure, so the update is a stated assumption - 95% household coverage after Jan
        Dhan (Findex 2021 puts individual adult account ownership in India at
        78%, and household coverage runs well above individual). Each ward is
-       assumed to close the same share of its remaining 2011 gap. */
+       assumed to close the same share of its remaining 2011 gap. The NFHS-6
+       fact sheet later printed 94.5% for 2019-21, close to the assumption. */
     const K = {
         lpg:  (100 - 99.5) / (100 - wMean("lpg")),
         bank: (100 - 95.0) / (100 - wMean("bank"))
@@ -1258,7 +1260,7 @@ const W_GROUPS = [
         slum: "administrative survey, early 2010s; no public update"
     };
     const NOTE_2011 = document.getElementById("exploreNote").innerHTML;
-    const NOTE_NEW = "Cooking gas is recomputed so the district total matches NFHS-5&rsquo;s measured 99.5% clean-fuel coverage for 2019&ndash;21. Banking is modelled: no household figure exists after 2011, so it is compressed to an assumed 95% coverage after Jan Dhan &mdash; the one line here that rests on an assumption rather than a measurement (Findex 2021 puts individual account ownership at 78%, and household coverage runs higher). In both cases every ward closes the same share of its remaining 2011 gap. The service lines were already at 94&ndash;99% and stay put. Lines marked &ldquo;2011 &mdash; latest&rdquo; have no newer ward-level measurement of any kind; hover for the reason. NFHS-5 is the newest measurement there is &mdash; no data supports a 2026 figure.";
+    const NOTE_NEW = "Cooking gas is recomputed so the district total matches NFHS-5&rsquo;s measured 99.5% clean-fuel coverage for 2019&ndash;21. Banking is modelled on an assumed 95% coverage after Jan Dhan. The NFHS-6 fact sheet, published later, gives 94.5% of the district&rsquo;s households with a bank or post office account in 2019&ndash;21. In both cases every ward closes the same share of its remaining 2011 gap. The service lines were already at 94&ndash;99% and stay put. Lines marked &ldquo;2011 &mdash; latest&rdquo; have no newer ward-level measurement of any kind; hover for the reason. No data supports a 2026 figure for any ward.";
 
     function render() {
         const a = WARDS[+selA.value];

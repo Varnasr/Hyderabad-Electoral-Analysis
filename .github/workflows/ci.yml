@@ -24,6 +24,11 @@ jobs:
       - name: Data integrity
         run: python3 tools/check_data.py
 
+      - name: The notes pages match their Markdown
+        run: |
+          pip install markdown==3.11.4
+          python3 tools/build_docs.py --check
+
       - name: Every CSV parses and is rectangular
         run: |
           python3 - <<'PY'

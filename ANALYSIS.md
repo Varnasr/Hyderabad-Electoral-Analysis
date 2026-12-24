@@ -411,7 +411,7 @@ access, formal employment, schooling.
 **Census 2011 is one time point, now fifteen years old.** It pre-dates most of the
 2014–2023 period. The word "sustained" on the poverty side is doing more work than
 one census can carry; establishing it properly needs Census 2001 ward tables, or
-Census 2027 when it lands.
+the tables of Census 2027, whose count of people is due in February 2027.
 
 **Mandals are not constituencies.** The six old-city mandals approximate the five
 assembly seats; the boundaries are not identical. The comparison is between parts
