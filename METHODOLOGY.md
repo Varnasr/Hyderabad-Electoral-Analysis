@@ -6,14 +6,14 @@ What was compared, how, and — most importantly — what the comparison can and
 
 ## The unit of analysis
 
-One row per **constituency-year**: five seats across six assembly elections, 27 rows in total (28 expected; see [known gaps](Data/README.md#known-gaps)).
+One row per **constituency-year**: five seats across six assembly elections, 28 rows in total. Bahadurpura was created in the 2008 delimitation, so it has rows from 2009 only.
 
 The measure throughout is **vote share as a percentage**, not absolute votes. That choice is worth being explicit about, because it determines what the series can show:
 
 - Vote share answers *how the contest was divided*.
 - It does not answer *how many people voted*, or whether a party's base grew or shrank.
 
-A party can lose vote share while gaining votes if turnout rises around it. Nothing in this dataset distinguishes those two cases. Where a movement looks dramatic — Yakutpura 2023 is the obvious one — the absence of turnout and count data is a real limit on interpretation, not a detail.
+A party can lose vote share while gaining votes if turnout rises around it. The turnout, electors and valid-votes columns separate those two cases up to 2018. For 2023 the dataset has turnout but no elector or valid-vote counts, which is a real limit on reading the largest movement in the series, Yakutpura 2023.
 
 ## What was computed
 
@@ -28,7 +28,7 @@ These are descriptive statistics. There is no regression, no control for any cov
 
 ## What this cannot establish
 
-**No causal claims.** Nothing here identifies the effect of anything on anything. If a seat has both long AIMIM incumbency and poor service delivery, this dataset cannot tell you whether one caused the other, whether a third factor drove both, or whether the association is coincidental. It contains no service-delivery data at all.
+**No causal claims.** Nothing here identifies the effect of anything on anything. If a seat has both long AIMIM incumbency and poor service delivery, this dataset cannot tell you whether one caused the other, whether a third factor drove both, or whether the association is coincidental. The ward files describe services and household conditions in 2011 only, so they cannot show change over the years of representation either.
 
 **No inference about voters.** Constituency-level results are aggregates. Reading individual or community-level voting behaviour off them is the [ecological fallacy](https://en.wikipedia.org/wiki/Ecological_fallacy), and it is a live risk in a district where constituency and community composition correlate. A seat's result tells you how that seat voted in aggregate. It does not tell you how any group within it voted.
 
@@ -36,7 +36,7 @@ These are descriptive statistics. There is no regression, no control for any cov
 
 **No statistical power.** Six observations per seat. Any apparent pattern is descriptive. Trends here are things to investigate, not findings to rest on.
 
-**Not a complete account of the contest.** Rows sum to 80–90%, not 100%. Independents, smaller parties and NOTA are not captured. In close comparisons that residual can matter more than the gap being discussed.
+**Not a complete account of the contest.** Rows do not add to 100%. They run from 84.1% to 100%, and 21 of the 28 are above 94%. Independents, smaller parties and NOTA are not captured. In close comparisons that residual can matter more than the gap being discussed.
 
 ## Data provenance and its limits
 

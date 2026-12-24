@@ -71,10 +71,17 @@ say whether a newer round exists.
 ## 6. A second post-2011 anchor
 
 The updated ward estimates rest on NFHS-5 (2019–21) plus one stated assumption
-about banking. NFHS-6, whenever fieldwork happens, would add measured anchors
-for more indicators. And the next census — expected around 2027 — will replace
-the 2011 ward base entirely; when its ward tables publish, every level on this
-site can be re-estimated rather than projected.
+about banking. The NFHS-6 (2023–24) district fact sheets are now published. For
+Hyderabad district they put improved drinking water at 100.0%, and households
+with a bank or post office account at 92.5% (94.5% in 2019–21), close to the 95%
+assumed here. They do not report clean cooking fuel for the district. Using them
+as the anchor is open work.
+
+The next census will replace the 2011 ward base entirely. Houselisting, which
+asks about amenities and assets, was scheduled for 2026, and the count of people
+for [February 2027](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255461&reg=48&lang=2).
+Greater Hyderabad's wards were redrawn in December 2025, so the new tables will
+need a crosswalk to the 2011 wards before any level here can be compared.
 
 ---
 

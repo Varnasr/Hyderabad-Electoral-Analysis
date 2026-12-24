@@ -9,6 +9,7 @@ HTML pages plus the CSVs they describe, deployed to GitHub Pages.
 
 ```bash
 python3 tools/check_data.py     # data integrity, run by CI
+pip install markdown==3.11.4 && python3 tools/build_docs.py   # writes the four notes pages; --check run by CI
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
@@ -61,10 +62,27 @@ asserts the composite key is unique, and another asserts `ward_no` alone is
   with a negative margin is a data entry error, and 324 contests are too many to
   eyeball.
 
+## Two copies of everything, and they drift
+
+`analysis.html`, `methodology.html`, `data-notes.html` and `roadmap.html` are
+written by `tools/build_docs.py` from `ANALYSIS.md`, `METHODOLOGY.md`,
+`Data/README.md` and `ROADMAP.md`. Edit the Markdown. Until 24 December 2026 the
+share tags and one link had been added to the pages by hand, so running the
+script removed them. The script writes them now, and CI runs it with `--check`.
+
+`index.html` and `README.md` are written by hand. When the 28th row (Bahadurpura
+2009), turnout and elector counts were added in August 2026, `Data/README.md` was
+updated and `README.md`, `METHODOLOGY.md` and the home page went on saying 27
+rows and no turnout for four months. `check_data.py` now compares the row count
+and the residual in the prose with the data.
+
+The study period is 1999 to 2023 and stays there. The later events a reader may
+trip over (the redrawn wards, the three corporations, the shorter roll) are one
+section in `README.md` and one item under "Before quoting the numbers".
+
 ## Testing
 
 `.github/workflows/ci.yml` runs `tools/check_data.py` and a shape check over
 every CSV. `static.yml` deploys to Pages and does not validate anything.
 
-All eleven checks passed on first run. The ward-key and slums-coverage checks
-were both fault-injected against real failures to confirm they bite.
+The ward-key, slums-coverage and prose-count checks were fault-injected against real failures to confirm they bite.

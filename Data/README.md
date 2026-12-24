@@ -92,7 +92,7 @@ The consistent small negative delta points to a **denominator difference** — v
 - **Primary:** Election Commission of India, constituency-level results — [eci.gov.in](https://eci.gov.in/)
 - **2009 Bahadurpura row, turnout, electors, valid votes:** TCPD candidates file via SHRUG v2 (Development Data Lab), Harvard Dataverse doi:10.7910/DVN/DPESAK
 - **Cross-check:** Wikipedia constituency pages; IndiaVotes
-- **Compiled:** see [`../Docs/`](../Docs/)
+- **Compiled:** [the compiled analysis PDF](../Docs/Hyderabad%20District%20Electoral%20Analysis%201999-2023.pdf)
 
 ## Contributing corrections
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate analysis.html, methodology.html and data-notes.html from the
 markdown sources, styled like the main report. Run from the repo root:
-    python3 tools/build_docs.py
+    python3 tools/build_docs.py          # needs: pip install markdown==3.11.4
+    python3 tools/build_docs.py --check  # fails if a page is stale; run by CI
 """
 import markdown, io, re, sys, os
 
@@ -18,6 +19,16 @@ SHELL = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title} — Hyderabad's old city, 1999–2023</title>
+<link rel="canonical" href="https://varnasr.github.io/Hyderabad-Electoral-Analysis/{out}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title} — Hyderabad's old city, 1999–2023">
+<meta property="og:url" content="https://varnasr.github.io/Hyderabad-Electoral-Analysis/{out}">
+<meta property="og:image" content="https://varnasr.github.io/Hyderabad-Electoral-Analysis/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Held for a generation. Hyderabad's old city, 1999 to 2023. AIMIM has held Hyderabad’s five old-city assembly seats since 1999.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://varnasr.github.io/Hyderabad-Electoral-Analysis/assets/share-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -129,13 +140,22 @@ def scroll_code(html):
 
 def main():
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    check, stale = "--check" in sys.argv, []
     for src, out, title in PAGES:
         md = io.open(src, encoding="utf-8").read()
         body = markdown.markdown(md, extensions=["tables", "fenced_code", "toc"])
         body = scroll_code(wrap_tables(fix_links(body, src)))
-        io.open(out, "w", encoding="utf-8").write(
-            SHELL.format(title=title, body=body, src=src, backhash=""))
+        page = SHELL.format(title=title, body=body, src=src, out=out, backhash="")
+        if check:
+            if io.open(out, encoding="utf-8").read() != page:
+                stale.append(out)
+            continue
+        io.open(out, "w", encoding="utf-8").write(page)
         print("built", out, len(body), "bytes")
+    if check:
+        if stale:
+            sys.exit("FAIL: %s not built from its source; run tools/build_docs.py" % ", ".join(stale))
+        print("PASS: %d pages match their sources" % len(PAGES))
 
 if __name__ == "__main__":
     main()
